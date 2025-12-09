@@ -1,0 +1,34 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+use App\Enums\StatusEnum;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('ad_script_tasks', function (Blueprint $table) {
+            $table->uuid('id')->primary();
+            $table->text('reference_script');
+            $table->text('outcome_description');
+            $table->text('new_script')->nullable();
+            $table->json('analysis')->nullable();
+            $table->enum('status', array_column(StatusEnum::cases(), 'value'))->default(StatusEnum::PENDING);
+            $table->text('error_message')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('ad_script_tasks');
+    }
+};
