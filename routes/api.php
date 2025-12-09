@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\AdScriptController;
+use App\Http\Controllers\AdScriptResultController;
+use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -14,6 +17,12 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
+
+Route::middleware(['guest:sanctum'])->post('login', UserController::class);
+
+Route::middleware(['auth:sanctum'])->group(function () {
+    Route::post('ad-script', [AdScriptController::class, 'store']);
 });
+
+Route::post('ad-script/{id}/result', [AdScriptResultController::class, 'receive'])
+    ->name('ad-script.result');
